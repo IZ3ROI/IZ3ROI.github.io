@@ -1160,13 +1160,13 @@
               </div>
             </div>
             <div class="donation-copy">
-              <h3>כתובת הארנק תופיע כאן</h3>
-              <p>ברגע שארנק הביטקוין ייפתח, הכתובת הרשמית וקוד ה־QR יתפרסמו במדור הזה. עד אז אין כתובת פעילה לתרומות.</p>
+              <h3>אפשר לתמוך כבר עכשיו</h3>
+              <p>בינתיים אפשר לתמוך דרך הקישור כאן. ארנק הביטקוין האישי של IZ3ROI ייפתח בקרוב, ואז הכתובת הרשמית וקוד ה־QR יתפרסמו במדור הזה.</p>
               <div class="wallet-address">
                 <code id="walletAddress">Bitcoin wallet — coming soon</code>
-                <button class="primary-btn" type="button" id="copyWallet">העתקת הכתובת — בקרוב</button>
+                <a class="primary-btn" href="https://www.bitpay.co.il/app/share-info?i=fIO-EekS&amp;j=true" target="_blank" rel="noopener noreferrer" aria-label="לתמיכה בביט (נפתח בחלון חדש)"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true" focusable="false" style="flex:none;filter:drop-shadow(0 0 6px rgba(255,255,255,.45))"><defs><linearGradient id="bitVenom" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2ff7"/><stop offset=".55" stop-color="#eb36ce"/><stop offset="1" stop-color="#ff5ea8"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#bitVenom)" stroke="rgba(255,255,255,.75)" stroke-width="1.6"/><path d="M10 38c6-3 8-8 7-15 4 4 10 5 15 2-2 6-7 10-13 11-3.4.6-6.6 1.4-9 2Z" fill="rgba(255,255,255,.22)"/><text x="24" y="31" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#fff" letter-spacing="-.5">bit</text><circle cx="37.5" cy="12.5" r="3.2" fill="#fff"/><circle cx="37.5" cy="12.5" r="1.5" fill="#eb36ce"/></svg><span>לתמיכה בביט</span></a>
               </div>
-              <p class="safety-note"><strong>חשוב:</strong> לפני שליחת תרומה, ודאו שהכתובת זהה בדיוק לכתובת שמתפרסמת כאן. אל תשלחו לכתובת שקיבלתם ממקור אחר.</p>
+              <p class="safety-note"><strong>חשוב:</strong> תמכו רק דרך הקישור שמתפרסם כאן. אל תשלחו תרומה לכתובת או לקישור שקיבלתם ממקור אחר.</p>
             </div>
           </div>
         </div>
@@ -1443,9 +1443,6 @@
         });
         document.getElementById("sponsorCta").addEventListener("click", function () {
           showToast("אתר הספונסר ייפתח כאן בקרוב");
-        });
-        document.getElementById("copyWallet").addEventListener("click", function () {
-          showToast("כתובת הארנק תתפרסם כאן בקרוב");
         });
 
         /* Monthly leaderboard countdown */
