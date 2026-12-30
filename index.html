@@ -25,8 +25,8 @@
         --line: rgba(155, 92, 255, .38);
         --line-strong: rgba(235, 54, 206, .62);
         --kick: #53fc18;
-        --discord: #7289ff;
-        --telegram: #35b6f2;
+        --discord: #9b5cff;
+        --telegram: #0f9be8;
         --youtube: #ff3355;
         --gold: #ffc857;
         --danger: #ff4d6d;
@@ -467,12 +467,12 @@
         display: inline-flex; align-items: center; gap: 8px; margin-top: 13px;
         direction: ltr; padding: 6px 11px; border-radius: 999px;
         background: rgba(0,0,0,.34); border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
-        color: var(--muted); font-size: .78rem; font-weight: 950; letter-spacing: .16em;
+        color: #ffb3c2; font-size: .78rem; font-weight: 950; letter-spacing: .16em;
       }
-      .live-badge i { width: 9px; height: 9px; border-radius: 50%; background: #8d849e; box-shadow: 0 0 8px rgba(255,255,255,.35); }
+      .live-badge i { width: 9px; height: 9px; border-radius: 50%; background: #ff2d55; box-shadow: 0 0 10px rgba(255,45,85,.8); }
       .live-info{display:inline-block;margin-top:8px;color:#ffd7e2;font-size:.85rem;font-weight:700;line-height:1.45}
-      .live-badge.is-live { color:#fff; border-color:#ff2d55; background:rgba(255,45,85,.22); box-shadow:0 0 18px rgba(255,45,85,.55); }
-      .live-badge.is-live i { background:#ff2d55; box-shadow:0 0 12px #ff2d55; animation:livePulse 1.1s ease-in-out infinite; }
+      .live-badge.is-live { color:#eaffea; border-color:#53fc18; background:rgba(83,252,24,.16); box-shadow:0 0 18px rgba(83,252,24,.5); }
+      .live-badge.is-live i { background:#53fc18; box-shadow:0 0 12px #53fc18; animation:livePulse 1.1s ease-in-out infinite; }
       @keyframes livePulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.45);opacity:.55} }
 
       .go {
@@ -1316,6 +1316,11 @@
           <p class="section-sub">הערוצים הרשמיים של IZ3ROI. הלייב מתחיל ב־Kick, והקהילה ממשיכה בכל שאר המקומות.</p>
           <div class="section-bar" aria-hidden="true"></div>
           <button type="button" id="shareSiteBtn" style="margin-top:14px;padding:9px 18px;border-radius:999px;border:1px solid rgba(255,90,200,.6);background:rgba(255,45,180,.14);color:#fff;font-weight:900;cursor:pointer">שתפו את הדף ↗</button>
+          <div id="siteStats" style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:rtl">
+            <button type="button" id="likeBtn" style="padding:9px 18px;border-radius:999px;border:1px solid rgba(255,90,200,.6);background:rgba(255,45,180,.14);color:#fff;font-weight:900;cursor:pointer">♥ לייק · <span id="likeCount">…</span></button>
+            <span style="padding:9px 18px;border-radius:999px;border:1px solid rgba(155,92,255,.55);background:rgba(123,47,247,.14);color:#e9ddff;font-weight:800">👁 צפיות בדף · <span id="viewCount">…</span></span>
+            <span style="padding:9px 18px;border-radius:999px;border:1px solid rgba(15,155,232,.55);background:rgba(15,155,232,.12);color:#d6f1ff;font-weight:800">↗ שיתופים · <span id="shareCount">…</span></span>
+          </div>
         </div>
 
         <a class="channel-card featured kick" href="https://kick.com/iz3r0i" target="_blank" rel="noopener noreferrer">
@@ -2223,6 +2228,28 @@
         if(navigator.share){navigator.share(data).catch(function(){});}
         else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){b.textContent='הקישור הועתק ✓';setTimeout(function(){b.textContent='שתפו את הדף ↗';},2200);});}
       });})();
+    </script>
+
+    <script>
+      (function(){
+        var NS='iz3roi-links-7f3a', BASE='https://abacus.jasoncameron.dev';
+        function get(k,el){fetch(BASE+'/get/'+NS+'/'+k).then(function(r){return r.json();}).then(function(d){el.textContent=(d&&d.value!=null)?d.value:0;}).catch(function(){el.textContent='0';});}
+        function hit(k,el){fetch(BASE+'/hit/'+NS+'/'+k).then(function(r){return r.json();}).then(function(d){if(el&&d&&d.value!=null)el.textContent=d.value;}).catch(function(){});}
+        var likeEl=document.getElementById('likeCount'), viewEl=document.getElementById('viewCount'), shareEl=document.getElementById('shareCount'), likeBtn=document.getElementById('likeBtn');
+        if(!likeEl) return;
+        get('likes',likeEl); get('shares',shareEl);
+        if(sessionStorage.getItem('iz3roi-viewed')){ get('views',viewEl); }
+        else { sessionStorage.setItem('iz3roi-viewed','1'); hit('views',viewEl); }
+        if(localStorage.getItem('iz3roi-liked')){ likeBtn.style.background='rgba(255,45,180,.45)'; }
+        likeBtn.addEventListener('click',function(){
+          if(localStorage.getItem('iz3roi-liked')) return;
+          localStorage.setItem('iz3roi-liked','1');
+          likeBtn.style.background='rgba(255,45,180,.45)';
+          hit('likes',likeEl);
+        });
+        var shareBtn=document.getElementById('shareSiteBtn');
+        if(shareBtn) shareBtn.addEventListener('click',function(){ hit('shares',shareEl); });
+      })();
     </script>
   </body>
 </html>
