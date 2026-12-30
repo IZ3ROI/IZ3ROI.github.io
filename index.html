@@ -2237,23 +2237,33 @@
         function hit(k,el){fetch(BASE+'/hit/'+NS+'/'+k).then(function(r){return r.json();}).then(function(d){if(el&&d&&d.value!=null)el.textContent=d.value;}).catch(function(){});}
         var likeEl=document.getElementById('likeCount'), viewEl=document.getElementById('viewCount'), shareEl=document.getElementById('shareCount'), likeBtn=document.getElementById('likeBtn');
         if(!likeEl) return;
-        get('likes',likeEl); get('shares',shareEl);
+        var likesRaw=0, unlikesRaw=0;
+        function renderLikes(){ likeEl.textContent=Math.max(0,likesRaw-unlikesRaw); }
+        fetch(BASE+'/get/'+NS+'/likes').then(function(r){return r.json();}).then(function(d){likesRaw=(d&&d.value)||0;renderLikes();}).catch(renderLikes);
+        fetch(BASE+'/get/'+NS+'/unlikes').then(function(r){return r.json();}).then(function(d){unlikesRaw=(d&&d.value)||0;renderLikes();}).catch(renderLikes);
+        get('shares',shareEl);
         if(sessionStorage.getItem('iz3roi-viewed')){ get('views',viewEl); }
         else { sessionStorage.setItem('iz3roi-viewed','1'); hit('views',viewEl); }
         if(localStorage.getItem('iz3roi-liked')){ likeBtn.style.background='rgba(255,45,180,.45)'; }
         likeBtn.addEventListener('click',function(){
-          if(localStorage.getItem('iz3roi-liked')) return;
+          if(localStorage.getItem('iz3roi-liked')){
+            localStorage.removeItem('iz3roi-liked');
+            likeBtn.style.background='rgba(255,45,180,.14)';
+            fetch(BASE+'/hit/'+NS+'/unlikes').then(function(r){return r.json();}).then(function(d){unlikesRaw=(d&&d.value)||unlikesRaw+1;renderLikes();}).catch(function(){unlikesRaw++;renderLikes();});
+            return;
+          }
           localStorage.setItem('iz3roi-liked','1');
           likeBtn.style.background='rgba(255,45,180,.45)';
-          hit('likes',likeEl); var fp=document.getElementById('followPopup'); if(fp){fp.hidden=false;}
+          fetch(BASE+'/hit/'+NS+'/likes').then(function(r){return r.json();}).then(function(d){likesRaw=(d&&d.value)||likesRaw+1;renderLikes();}).catch(function(){likesRaw++;renderLikes();});
+          var fp=document.getElementById('followPopup'); if(fp){fp.hidden=false;fp.style.display='flex';}
         });
         var fpClose=document.getElementById('followPopupClose'), fp=document.getElementById('followPopup');
-        if(fpClose&&fp){fpClose.addEventListener('click',function(){fp.hidden=true;}); fp.addEventListener('click',function(e){if(e.target===fp)fp.hidden=true;});}
+        if(fpClose&&fp){fpClose.addEventListener('click',function(){fp.hidden=true;fp.style.display='none';}); fp.addEventListener('click',function(e){if(e.target===fp){fp.hidden=true;fp.style.display='none';}});}
         var shareBtn=document.getElementById('shareSiteBtn');
         if(shareBtn) shareBtn.addEventListener('click',function(){ hit('shares',shareEl); });
       })();
     </script>
-<div id="followPopup" hidden style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(5,0,12,.72);backdrop-filter:blur(4px)">
+<div id="followPopup" hidden style="position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(5,0,12,.72);backdrop-filter:blur(4px)">
       <div style="max-width:340px;width:calc(100% - 40px);text-align:center;padding:28px 22px;border-radius:22px;background:linear-gradient(160deg,#1b0533,#0d0218);border:1px solid rgba(255,90,200,.55);box-shadow:0 0 40px rgba(255,45,180,.35);color:#fff;direction:rtl">
         <div style="font-size:2rem">♥</div>
         <h3 style="margin:8px 0 6px;font-size:1.25rem">תודה על הלייק!</h3>
