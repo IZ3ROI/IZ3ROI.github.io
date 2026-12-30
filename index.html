@@ -2245,11 +2245,22 @@
           if(localStorage.getItem('iz3roi-liked')) return;
           localStorage.setItem('iz3roi-liked','1');
           likeBtn.style.background='rgba(255,45,180,.45)';
-          hit('likes',likeEl);
+          hit('likes',likeEl); var fp=document.getElementById('followPopup'); if(fp){fp.hidden=false;}
         });
+        var fpClose=document.getElementById('followPopupClose'), fp=document.getElementById('followPopup');
+        if(fpClose&&fp){fpClose.addEventListener('click',function(){fp.hidden=true;}); fp.addEventListener('click',function(e){if(e.target===fp)fp.hidden=true;});}
         var shareBtn=document.getElementById('shareSiteBtn');
         if(shareBtn) shareBtn.addEventListener('click',function(){ hit('shares',shareEl); });
       })();
     </script>
+<div id="followPopup" hidden style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(5,0,12,.72);backdrop-filter:blur(4px)">
+      <div style="max-width:340px;width:calc(100% - 40px);text-align:center;padding:28px 22px;border-radius:22px;background:linear-gradient(160deg,#1b0533,#0d0218);border:1px solid rgba(255,90,200,.55);box-shadow:0 0 40px rgba(255,45,180,.35);color:#fff;direction:rtl">
+        <div style="font-size:2rem">♥</div>
+        <h3 style="margin:8px 0 6px;font-size:1.25rem">תודה על הלייק!</h3>
+        <p style="margin:0 0 18px;color:#e9ddff;line-height:1.55">בוא תעשה גם פולו ב־Kick, שם הלייב והצ׳אט קורים באמת.</p>
+        <a href="https://kick.com/iz3r0i" target="_blank" rel="noopener noreferrer" style="display:block;padding:13px;border-radius:999px;background:#53fc18;color:#06130a;font-weight:950;text-decoration:none;box-shadow:0 0 22px rgba(83,252,24,.45)">פולו ב־Kick ↗</a>
+        <button type="button" id="followPopupClose" style="margin-top:12px;padding:9px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer">אולי אחר כך</button>
+      </div>
+    </div>
   </body>
 </html>
