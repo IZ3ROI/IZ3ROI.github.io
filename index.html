@@ -2246,12 +2246,7 @@
         else { sessionStorage.setItem('iz3roi-viewed','1'); hit('views',viewEl); }
         if(localStorage.getItem('iz3roi-liked')){ likeBtn.style.background='rgba(255,45,180,.45)'; }
         likeBtn.addEventListener('click',function(){
-          if(localStorage.getItem('iz3roi-liked')){
-            localStorage.removeItem('iz3roi-liked');
-            likeBtn.style.background='rgba(255,45,180,.14)';
-            fetch(BASE+'/hit/'+NS+'/unlikes').then(function(r){return r.json();}).then(function(d){unlikesRaw=(d&&d.value)||unlikesRaw+1;renderLikes();}).catch(function(){unlikesRaw++;renderLikes();});
-            return;
-          }
+          if(localStorage.getItem('iz3roi-liked')) return;
           localStorage.setItem('iz3roi-liked','1');
           likeBtn.style.background='rgba(255,45,180,.45)';
           fetch(BASE+'/hit/'+NS+'/likes').then(function(r){return r.json();}).then(function(d){likesRaw=(d&&d.value)||likesRaw+1;renderLikes();}).catch(function(){likesRaw++;renderLikes();});
